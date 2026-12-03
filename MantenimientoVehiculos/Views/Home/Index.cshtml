@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 text-primary fw-bold">Sistema de Mantenimiento Automotriz</h1>
+    <p class="lead mt-3">Bienvenido al panel de gestión. Administra los vehículos y sus mantenimientos de manera rápida y eficiente.</p>
+    
+    <div class="mt-5">
+        <a asp-controller="Mantenimientos" asp-action="Index" class="btn btn-success btn-lg px-5 shadow">
+            Ir al CRUD de Mantenimientos
+        </a>
+    </div>
+
+    <div class="row mt-5 justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="card-title">🚗 Vehículos</h3>
+                    <p class="card-text">Gestiona el catálogo de vehículos asociados al taller.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mt-3 mt-md-0">
+                <div class="card-body">
+                    <h3 class="card-title">🔧 Servicios</h3>
+                    <p class="card-text">Administra los tipos de mantenimiento disponibles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

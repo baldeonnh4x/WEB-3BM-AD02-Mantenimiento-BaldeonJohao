@@ -1,0 +1,72 @@
+﻿@model MantenimientoVehiculos.Models.Mantenimiento
+@{
+    ViewData["Title"] = "Editar Mantenimiento";
+}
+
+<h2 class="mb-3">Editar Mantenimiento #@Model.Id</h2>
+
+<form asp-action="Edit" method="post" class="card card-body shadow-sm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Vehículo</label>
+            <select asp-for="IdVehiculo" asp-items="ViewBag.Vehiculos" class="form-select">
+                <option value="">-- Seleccione un vehículo --</option>
+            </select>
+            <span asp-validation-for="IdVehiculo" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Tipo de mantenimiento</label>
+            <select asp-for="IdTipoMantenimiento" asp-items="ViewBag.Tipos" class="form-select">
+                <option value="">-- Seleccione un tipo --</option>
+            </select>
+            <span asp-validation-for="IdTipoMantenimiento" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Fecha</label>
+            <input asp-for="Fecha" type="date" class="form-control" />
+            <span asp-validation-for="Fecha" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Hora</label>
+            <input asp-for="Hora" type="time" class="form-control" />
+            <span asp-validation-for="Hora" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Kilometraje</label>
+            <input asp-for="Kilometraje" type="number" min="0" class="form-control" />
+            <span asp-validation-for="Kilometraje" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Estado</label>
+            <select asp-for="Estado" asp-items="ViewBag.Estados" class="form-select">
+                <option value="">-- Seleccione un estado --</option>
+            </select>
+            <span asp-validation-for="Estado" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Observaciones</label>
+            <textarea asp-for="Observaciones" rows="3" maxlength="500" class="form-control"></textarea>
+            <span asp-validation-for="Observaciones" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success">Actualizar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
